@@ -1,0 +1,31 @@
+"""
+Напишите класс Timer, который будет вычислять время выполнения блока кода. Класс должен иметь следующие методы:
+
+- __enter__(self): магический метод, который запускает таймер;
+- __exit__(self, exc_type, exc_val, exc_tb): магический метод, который останавливает таймер
+и выводит время выполнения блока кода.
+"""
+from time import time
+
+class Timer:
+
+    def __init__(self):
+        self.elapsed_time = 0
+
+    def __enter__(self):
+        self.start = time()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.end = time()
+        self.elapsed_time = self.end - self.start
+
+
+
+with Timer() as timer:
+    # блок кода
+    for i in range(10000000):
+        continue
+    
+# код для проверки
+print("Execution time:", timer.elapsed_time)
